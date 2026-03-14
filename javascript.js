@@ -1,84 +1,89 @@
-/*Create a function called getComputerChoice*/
-/*inside the getComputerChoice*/
-    /*assigning math.random to a variable*/
-    /*return the value*/
-    /*create Variable called randomChoice that will store the random choice*/
-    /*Create if conditional statement*/
-    /*If random equals one then assign randomChoice to Rock */
-    /*If random equals two then assign randomChoice to paper*/
-    /*If random equals three then assign randomChoice to Scissors*/
-
-/*Create a new function called getHumanChoice that gets a choice from the user*/
-/*Inside the getHumanChoice function*/
-    /*Create an if condition inside the getHumanChoice function*/
-    /*If the user typed one of the available choices then return it*/
-    /*If the user typed something else then return a message that tell him to chose of the three available options*/
-
-/*Create two new variables (humanScore & computerScore) and initialize them to 0*/
-
-/*Create a new function called playRound that takes humanChoice and computerChoice choices as parameters*/
-/*Inside the playRound function*/
-    /*Use an if condition to decide who will win and under any conditions*/
-    /*Increment humanScore by one if the user won the round*/
-    /*Increment computerScore by one if the computer won*/
-/*create an new function called playGame*/
-    /*Use for loop to call the playRound function 5 times*/
-    /*Pass getHumanChoice function and getComputerChoice functions as arguments to playRound function*/
-    /*Pass a prompt as argument to get the user choice to the getHumanChoice function*/
-    /*turn the user choice to lowercase so that case won't matter*/
-
 let humanScore = 0;
 let computerScore = 0;
+let winnerAnnouncement = document.querySelector(".winner");
+winnerAnnouncement.style.color = "purple"
+let score = document.querySelector(".score");
+score.style.color = "blue";
+const buttonsContainer = document.querySelector("#buttonsContainer");
+const result = document.querySelector(".result");
+result.style.color = " darkBlue "
 
 
-
-function playGame (){
-    let numberOfRounds = 1;
-    for (round = 1; round <= 5; ++ round){
-        console.log(`Round Number ${numberOfRounds ++}`)
-        playRound(getHumanChoice(prompt("Rock, Paper, or Scissors?").toLocaleLowerCase()), getComputerChoice())
-    }
-}
 
 function playRound (humanChoice, computerChoice){
     let theWinner;
+
     if ((humanChoice === "Rock") && (computerChoice === "Scissors") || 
         (humanChoice === "Scissors") && (computerChoice === "Paper") ||
         (humanChoice === "Paper") && (computerChoice === "Rock")){
-        theWinner = `YOU WIN!"  ${++ humanScore}  "VS"   ${computerScore} ` 
+        theWinner = `YOU WIN! You : ${humanChoice} - Computer : ${computerChoice}`
+        score.textContent = ` Score : ( Your Score : ${++ humanScore}  "VS"  Computer : ${computerScore})` 
+        if (humanScore === 5 || computerScore === 5){
+            if (humanScore > computerScore){
+                winnerAnnouncement.textContent = "You Won This Round";
+            }
+            else if (humanScore < computerScore){
+                winnerAnnouncement.textContent = "You Lost This Round";
+            }
+            humanScore = 0
+            computerScore = 0
+        }
+        else if (humanScore < 5 && computerScore < 5){
+            winnerAnnouncement.textContent = "";
+        }
     }
+
     else if ((humanChoice === "Paper") && (computerChoice === "Scissors") ||
-             (humanChoice === "Scissors") && (computerChoice === "Rock") ||
-             (humanChoice === "Rock") && (computerChoice === "Paper")){
-             theWinner = `YOU LOST (${computerChoice} beats ${humanChoice}) ${humanScore} Vs ${++ computerScore}`
+            (humanChoice === "Scissors") && (computerChoice === "Rock") ||
+            (humanChoice === "Rock") && (computerChoice === "Paper")){
+            theWinner = `YOU LOST ! You : ${humanChoice} - Computer : ${computerChoice} (${computerChoice} beats ${humanChoice})`
+            score.textContent = ` Score : ( Your Score : ${humanScore}  "VS"  Computer : ${++computerScore})` 
+        if (humanScore === 5 || computerScore === 5){
+            if (humanScore > computerScore){
+                winnerAnnouncement.textContent = "You Won The Last Round";
+            }
+            else if (humanScore < computerScore){
+                winnerAnnouncement.textContent = "You Lost This Round";
+            }
+            humanScore = 0
+            computerScore = 0;
+        }
+        else if (humanScore < 5 && computerScore < 5){
+        winnerAnnouncement.textContent = "";
+        }
     }
+
     else if((humanChoice === "Paper") && (computerChoice === "Paper") ||
             (humanChoice === "Scissors") && (computerChoice === "Scissors") || 
             (humanChoice === "Rock" && computerChoice === "Rock")){
-            theWinner = `A tie ${humanScore} ${computerScore}`
+            theWinner = `A tie You : ${humanChoice} - Computer : ${computerChoice}`
+            score.textContent = ` Score : ( Your Score : ${humanScore}  "VS"  Computer : ${computerScore})` 
+            winnerAnnouncement.textContent = "";
     }
-    console.log(theWinner)
+
+    result.textContent = theWinner
 }
 
 
 
-function getHumanChoice (input) {
-    let userChoice ;
-    if (input === "rock"){
-        userChoice =  "Rock"
+buttonsContainer.addEventListener("click", (event) => {
+    let target = event.target; 
+
+    switch (target.id) {
+        case "rock" :
+            userChoice = "Rock";
+            playRound(userChoice, getComputerChoice())
+            break
+        case "paper" :
+            userChoice = "Paper";
+            playRound(userChoice, getComputerChoice())
+            break 
+        case "scissors":
+            userChoice = "Scissors"
+            playRound(userChoice, getComputerChoice())
     }
-    else if (input === "paper") {
-        userChoice = "Paper"
-    }
-    else if (input === "scissors"){
-        userChoice = "Scissors"
-    }
-    else {
-        userChoice = ("Chose between Rock, Paper, and Scissor next time please!")
-    }
-    console.log (`You : ${userChoice}`)
-    return userChoice
-}
+})
+
 
 function getComputerChoice () {
     let randomNumber = Math.floor(Math.random() * 3 + 1);
@@ -95,7 +100,6 @@ function getComputerChoice () {
     else {
         randomChoice = "Scissors";
     }
-    console.log(`Computer :  ${randomChoice}`)
+    
     return randomChoice
 }
-playGame()
